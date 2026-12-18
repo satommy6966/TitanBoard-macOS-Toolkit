@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#
+# 兼容入口：等价于 `tools/macos/tb`。保留旧路径 `scripts/tb` 可用。
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REAL_TB="${SCRIPT_DIR}/../tools/macos/tb"
+if [ ! -x "${REAL_TB}" ]; then
+    echo "tb: 找不到 ${REAL_TB}" >&2
+    exit 127
+fi
+exec "${REAL_TB}" "$@"

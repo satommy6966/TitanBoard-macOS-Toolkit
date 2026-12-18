@@ -1,0 +1,20 @@
+toolchains/
+.venv/
+.DS_Store
+build/
+*.o
+*.elf
+*.hex
+*.bin
+*.map
+.sconsign.dblite
+config/local.env
+config/packs/
+*.pyc
+
+# Local-only handoff/status notes
+docs/*.local.md
+
+# Official layout local state (tools/macos is the PR tool directory)
+tools/macos/config/local.env
+tools/macos/config/packs/

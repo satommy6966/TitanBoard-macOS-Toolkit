@@ -1,0 +1,145 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "tbProject",
+      "type": "pickString",
+      "description": "选择 TitanBoard 工程",
+      "options": [
+        "Titan_basic_blink_led",
+        "Titan_basic_buzzer",
+        "Titan_basic_key_irq"
+      ]
+    },
+    {
+      "id": "tbTarget",
+      "type": "pickString",
+      "description": "选择 pyOCD 目标（无默认值；请查看芯片丝印确认是 JF 还是 KF）",
+      "options": [
+        "r7ka8p1jf",
+        "r7ka8p1kf"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "label": "TitanBoard: doctor",
+      "type": "process",
+      "command": "${workspaceFolder}/tools/macos/tb",
+      "args": [
+        "doctor"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "TitanBoard: setup (link SDK)",
+      "type": "process",
+      "command": "${workspaceFolder}/tools/macos/tb",
+      "args": [
+        "setup"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "TitanBoard: list projects",
+      "type": "process",
+      "command": "${workspaceFolder}/tools/macos/tb",
+      "args": [
+        "list"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "TitanBoard: build",
+      "type": "process",
+      "command": "${workspaceFolder}/tools/macos/tb",
+      "args": [
+        "build",
+        "-p",
+        "${input:tbProject}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "TitanBoard: clean",
+      "type": "process",
+      "command": "${workspaceFolder}/tools/macos/tb",
+      "args": [
+        "clean",
+        "-p",
+        "${input:tbProject}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "TitanBoard: flash",
+      "type": "process",
+      "command": "${workspaceFolder}/tools/macos/tb",
+      "args": [
+        "flash",
+        "-p",
+        "${input:tbProject}",
+        "--target",
+        "${input:tbTarget}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "TitanBoard: serial monitor",
+      "type": "process",
+      "command": "${workspaceFolder}/tools/macos/tb",
+      "args": [
+        "serial"
+      ],
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "TitanBoard: debug server",
+      "type": "process",
+      "command": "${workspaceFolder}/tools/macos/tb",
+      "args": [
+        "debug",
+        "-p",
+        "${input:tbProject}",
+        "--target",
+        "${input:tbTarget}"
+      ],
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "TitanBoard: build [Titan_basic_blink_led]",
+      "type": "process",
+      "command": "${workspaceFolder}/tools/macos/tb",
+      "args": [
+        "build",
+        "-p",
+        "Titan_basic_blink_led"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "TitanBoard: build [Titan_basic_buzzer]",
+      "type": "process",
+      "command": "${workspaceFolder}/tools/macos/tb",
+      "args": [
+        "build",
+        "-p",
+        "Titan_basic_buzzer"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "TitanBoard: build [Titan_basic_key_irq]",
+      "type": "process",
+      "command": "${workspaceFolder}/tools/macos/tb",
+      "args": [
+        "build",
+        "-p",
+        "Titan_basic_key_irq"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

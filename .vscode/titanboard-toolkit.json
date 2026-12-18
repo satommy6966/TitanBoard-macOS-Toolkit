@@ -1,0 +1,15 @@
+{
+  "generated_by": "tb vscode",
+  "toolkit_version": "0.3.4",
+  "files": {
+    "tasks.json": "6b5f2cd12b0903af869baa2770dd3cf59466a391bad3b00828167c5e6626ddc4",
+    "launch.json": "14adb14ae878a82ab697f64bb9577400f1824a1a78b6b644fc5b793397b4c82c",
+    "extensions.json": "990afa7a93bb2299721fcc06f3b05451a40792e58dbd1b3e18d9e7e67ac85c80"
+  },
+  "scope": "workspace",
+  "projects": [
+    "Titan_basic_blink_led",
+    "Titan_basic_buzzer",
+    "Titan_basic_key_irq"
+  ]
+}

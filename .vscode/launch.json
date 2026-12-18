@@ -1,0 +1,67 @@
+{
+  "version": "0.2.0",
+  "inputs": [
+    {
+      "id": "tbTarget",
+      "type": "pickString",
+      "description": "选择 pyOCD 目标（无默认值；请查看芯片丝印确认是 JF 还是 KF）",
+      "options": [
+        "r7ka8p1jf",
+        "r7ka8p1kf"
+      ]
+    }
+  ],
+  "configurations": [
+    {
+      "name": "TitanBoard: Debug [Titan_basic_blink_led]",
+      "type": "cortex-debug",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/projects/Titan_basic_blink_led/rtthread.elf",
+      "servertype": "pyocd",
+      "interface": "swd",
+      "targetId": "${input:tbTarget}",
+      "cmsisPack": "${workspaceFolder}/config/packs/Renesas.RA_DFP.6.1.0.pack",
+      "overrideGDBServerStartedRegex": "GDB server (?:started|listening).*port",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "TitanBoard: build [Titan_basic_blink_led]",
+      "serverpath": "${workspaceFolder}/.venv/bin/pyocd",
+      "gdbPath": "${workspaceFolder}/toolchains/arm-gnu-toolchain-13.2/bin/arm-none-eabi-gdb",
+      "armToolchainPath": "${workspaceFolder}/toolchains/arm-gnu-toolchain-13.2/bin"
+    },
+    {
+      "name": "TitanBoard: Debug [Titan_basic_buzzer]",
+      "type": "cortex-debug",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/projects/Titan_basic_buzzer/rtthread.elf",
+      "servertype": "pyocd",
+      "interface": "swd",
+      "targetId": "${input:tbTarget}",
+      "cmsisPack": "${workspaceFolder}/config/packs/Renesas.RA_DFP.6.1.0.pack",
+      "overrideGDBServerStartedRegex": "GDB server (?:started|listening).*port",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "TitanBoard: build [Titan_basic_buzzer]",
+      "serverpath": "${workspaceFolder}/.venv/bin/pyocd",
+      "gdbPath": "${workspaceFolder}/toolchains/arm-gnu-toolchain-13.2/bin/arm-none-eabi-gdb",
+      "armToolchainPath": "${workspaceFolder}/toolchains/arm-gnu-toolchain-13.2/bin"
+    },
+    {
+      "name": "TitanBoard: Debug [Titan_basic_key_irq]",
+      "type": "cortex-debug",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/projects/Titan_basic_key_irq/rtthread.elf",
+      "servertype": "pyocd",
+      "interface": "swd",
+      "targetId": "${input:tbTarget}",
+      "cmsisPack": "${workspaceFolder}/config/packs/Renesas.RA_DFP.6.1.0.pack",
+      "overrideGDBServerStartedRegex": "GDB server (?:started|listening).*port",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "TitanBoard: build [Titan_basic_key_irq]",
+      "serverpath": "${workspaceFolder}/.venv/bin/pyocd",
+      "gdbPath": "${workspaceFolder}/toolchains/arm-gnu-toolchain-13.2/bin/arm-none-eabi-gdb",
+      "armToolchainPath": "${workspaceFolder}/toolchains/arm-gnu-toolchain-13.2/bin"
+    }
+  ]
+}
